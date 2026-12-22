@@ -1,0 +1,13 @@
+# Hasil kompilasi Free Pascal
+*.o
+*.ppu
+*.a
+*.exe
+*.res
+*.compiled
+backup/
+lib/
+
+# Dibuat otomatis saat game dijalankan
+GUI/sounds/
+*.dat
