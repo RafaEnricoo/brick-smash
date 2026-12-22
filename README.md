@@ -230,6 +230,11 @@ BrickSmash_Main.exe --screen <nama>
 
 ## Pembuat
 
-**Rafa** ([@RafaEnricoo](https://github.com/RafaEnricoo)) — mahasiswa Teknik Komputer
+| | |
+|---|---|
+| **Nama** | Muhammad Rafa Enrico |
+| **Program studi** | Teknologi Rekayasa Komputer, Politeknik Negeri Semarang |
+| **GitHub** | [@RafaEnricoo](https://github.com/RafaEnricoo) |
 
-Dibuat untuk mata kuliah Algoritma dan Pemrograman, lalu dikembangkan lebih lanjut sebagai proyek portofolio.
+Proyek ini dibuat untuk mata kuliah Algoritma dan Pemrograman (semester 1),
+lalu dikembangkan lebih lanjut sebagai proyek portofolio.
