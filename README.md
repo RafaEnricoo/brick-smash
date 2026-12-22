@@ -7,9 +7,11 @@ tanpa aset gambar atau audio dari luar.
 
 ![Beranda](docs/menu.png)
 
-| Bermain | Cara bermain | Laporan misi |
-|---|---|---|
-| ![Bermain](docs/game.png) | ![Cara bermain](docs/howto.png) | ![Game over](docs/gameover.png) |
+| Bermain | Cara bermain |
+|---|---|
+| ![Bermain](docs/game.png) | ![Cara bermain](docs/howto.png) |
+| **Misi selesai** | **Game over** |
+| ![Misi selesai](docs/victory.png) | ![Game over](docs/gameover.png) |
 
 ## Fitur
 
