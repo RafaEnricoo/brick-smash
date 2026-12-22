@@ -235,6 +235,7 @@ BrickSmash_Main.exe --screen <nama>
 | **Nama** | Muhammad Rafa Enrico |
 | **Program studi** | Teknologi Rekayasa Komputer, Politeknik Negeri Semarang |
 | **GitHub** | [@RafaEnricoo](https://github.com/RafaEnricoo) |
+| **LinkedIn** | [muhammad-rafa-enrico](https://www.linkedin.com/in/muhammad-rafa-enrico) |
 
 Proyek ini dibuat untuk mata kuliah Algoritma dan Pemrograman (semester 1),
 lalu dikembangkan lebih lanjut sebagai proyek portofolio.
