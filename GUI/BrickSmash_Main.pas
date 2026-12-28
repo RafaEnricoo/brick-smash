@@ -21,6 +21,12 @@ var
   FrameStart: LongWord;
   DevScreen: String;
 
+{ Pewaktu multimedia: teliti sampai 1 ms. GetTickCount hanya maju tiap ~16 ms,
+  sehingga frame sering menunggu dua kali lipat dan permainan melambat ke ~40 FPS. }
+function timeBeginPeriod(Ms: LongWord): LongWord; stdcall; external 'winmm.dll';
+function timeEndPeriod(Ms: LongWord): LongWord; stdcall; external 'winmm.dll';
+function timeGetTime: LongWord; stdcall; external 'winmm.dll';
+
 { Parameter pengembang untuk membuka satu layar langsung (dipakai untuk screenshot/QA):
   --screen howto | gameover | victory | game (mode demo) }
 procedure ReadDevArgs;
@@ -61,6 +67,7 @@ begin
 end;
 
 begin
+  timeBeginPeriod(1);
   Randomize;
   gd := Detect;
   InitGraph(gd, gm, '');
@@ -82,7 +89,7 @@ begin
     PlayMusic('battle');
 
     repeat
-      FrameStart := GetTickCount;
+      FrameStart := timeGetTime;
 
       CheckWindowAlive;
       BeginFrame;   { satu frame utuh, anti kedip }
@@ -98,7 +105,7 @@ begin
       MusicTick;
 
       { tunggu sisa waktu frame supaya kecepatan stabil di semua komputer }
-      while GetTickCount - FrameStart < FrameMs do Delay(1);
+      while timeGetTime - FrameStart < FrameMs do Delay(1);
     until (Lives <= 0) or GameWon or QuitToMenu;
     BgActive := False;   { layar menu/game over kembali memakai latar hitam }
 
@@ -131,5 +138,6 @@ begin
   until not PlayAgain;
 
   DoneSound;
+  timeEndPeriod(1);
   CloseGraph;
 end.
