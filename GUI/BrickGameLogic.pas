@@ -995,8 +995,10 @@ function TargetSpeed: Double;
 var
   t: Double;
 begin
-  t := ScreenHeight / 190 + Level * 0.8 + Rally * 0.12;
-  if t > ScreenHeight / 190 + Level * 0.8 + 2.4 then t := ScreenHeight / 190 + Level * 0.8 + 2.4;
+  { laju dasar naik tiap sektor, ditambah sedikit selama reli (maksimum +3) }
+  t := Rally * 0.15;
+  if t > 3 then t := 3;
+  t := t + ScreenHeight / 140 + Level;
   if GetTickCount64 < SlowUntil then t := t * 0.65;
   TargetSpeed := t;
 end;
