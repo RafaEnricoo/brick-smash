@@ -1339,23 +1339,75 @@ begin
   if PaddleX + PaddleWidth > ScreenWidth - 5 then PaddleX := ScreenWidth - 5 - PaddleWidth;
 end;
 
+var
+  DemoX, DemoV, DemoAim, DemoTuju: Double;
+  DemoRally: Integer = -1;
+
+{ Mode demo: paddle bergerak seperti pemain. Titik jatuh bola terdekat diperkirakan
+  (termasuk pantulan dinding), lalu paddle digeser halus dengan pegas teredam. }
+procedure DemoPaddle;
+var
+  k: Integer;
+  T, BestT, Tujuan: Double;
+
+  procedure Pilih(X, Y, DX, DY: Double);
+  var
+    Kiri, Kanan: Double;
+  begin
+    if DY <= 0 then Exit;
+    T := (PaddleY - Y) / DY;
+    if (T < 0) or (T >= BestT) then Exit;
+    BestT := T;
+    Kiri := BallRadius + 2; Kanan := ScreenWidth - 2 - BallRadius;
+    X := X + DX * T;
+    while (X < Kiri) or (X > Kanan) do
+      if X < Kiri then X := 2 * Kiri - X else X := 2 * Kanan - X;
+    Tujuan := X + DemoAim;
+  end;
+
+begin
+  if Abs(DemoX - PaddleX) > 2 then DemoX := PaddleX;
+  if not BallLaunched then
+  begin
+    DemoTuju := PaddleX + PaddleWidth / 2;
+    DemoV := 0;
+    Exit;
+  end;
+
+  { titik kena yang dituju berganti setiap pantulan, supaya arah bola bervariasi }
+  if Rally <> DemoRally then
+  begin
+    DemoRally := Rally;
+    DemoAim := (Random - 0.5) * PaddleWidth * 0.7;
+    { mode uji: nyaris menangkap, tapi selalu meleset }
+    if DemoMiss then DemoAim := PaddleWidth * 0.5 + BallRadius * 5;
+  end;
+
+  BestT := 1E9;
+  Tujuan := ScreenWidth / 2 + (FX - ScreenWidth / 2) * 0.75;  { bola masih naik: ikuti dari jauh }
+  Pilih(FX, FY, VX, VY);
+  for k := 1 to MaxExtra do
+    if Extra[k].Active then Pilih(Extra[k].FX, Extra[k].FY, Extra[k].VX, Extra[k].VY);
+
+  { tujuan ikut dihaluskan, jadi paddle mulai dan berhenti bergerak perlahan }
+  DemoTuju := DemoTuju + (Tujuan - DemoTuju) * 0.09;
+  DemoV := DemoV + (DemoTuju - PaddleWidth / 2 - DemoX) * 0.022 - DemoV * 0.28;
+  if DemoV > ScreenWidth / 70 then DemoV := ScreenWidth / 70;    { secepat pemain, tidak lebih }
+  if DemoV < -ScreenWidth / 70 then DemoV := -ScreenWidth / 70;
+  DemoX := DemoX + DemoV;
+  PaddleX := Round(DemoX);
+  ClampPaddle;
+end;
+
 procedure UpdatePaddle;
 var
   Step: Integer;
   Pt: POINT;
   hWin: HWND;
 begin
-  if DemoMode and DemoMiss and BallLaunched then
-  begin
-    { mode uji: paddle menjauhi bola agar bola pasti jatuh }
-    if BallX > ScreenWidth div 2 then PaddleX := 10 else PaddleX := ScreenWidth - PaddleWidth - 10;
-    Exit;
-  end;
   if DemoMode then
   begin
-    { paddle mengikuti bola, sedikit meleset agar pantulan bervariasi }
-    PaddleX := BallX - PaddleWidth div 2 + ((BallX * 7) mod 40) - 20;
-    ClampPaddle;
+    DemoPaddle;
     Exit;
   end;
 
