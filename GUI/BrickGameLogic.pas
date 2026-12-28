@@ -916,8 +916,9 @@ begin
     PwWide:
       begin
         WideUntil := GetTickCount64 + 12000;
+        { melebar dari tengah; bila sudah lebar, posisinya tidak bergeser }
+        PaddleX := PaddleX - (BasePaddleW * 3 div 2 - PaddleWidth) div 2;
         PaddleWidth := BasePaddleW * 3 div 2;
-        PaddleX := PaddleX - BasePaddleW div 4;
         OldPaddleX := -1;
       end;
     PwLife:
@@ -1320,6 +1321,7 @@ begin
       for i := 1 to MaxCaps do Caps[i].Active := False;
       WideUntil := 0;
       SlowUntil := 0;
+      PaddleX := PaddleX + (PaddleWidth - BasePaddleW) div 2;
       PaddleWidth := BasePaddleW;
       ClearParticles;
       BeginFrame;            { gambar ulang arena tanpa kedip }
